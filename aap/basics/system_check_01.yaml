@@ -1,0 +1,17 @@
+---
+- name: System Configuration Checks
+  hosts: node01
+  become: true
+  vars:
+    user_name: 'Fabiricio'
+  tasks:
+    - name: Check user existence
+      ansible.builtin.command:
+        cmd: "id {{ user_name }}"
+      register: user_check
+      changed_when: false
+
+    - name: Report user status
+      ansible.builtin.debug:
+        msg: "User {{ user_name }} exists."
+      when: user_check.rc == 0
