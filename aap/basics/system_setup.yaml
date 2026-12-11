@@ -1,0 +1,17 @@
+---
+- name: Basic System Setup
+  hosts: node01
+  become: true
+  tasks:
+    - name: Install required packages
+      ansible.builtin.package:
+        name:
+          - git
+          - vim
+        state: present
+
+    - name: Create a new user
+      ansible.builtin.user:
+        name: fabricio
+        state: present
+        create_home: true
